@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nut Utils</title>
+  <style>
+    :root {
+      --bg: #1f1b18;
+      --panel: #2b2521;
+      --accent: #d8b48a;
+      --accent2: #f2d3a1;
+      --text: #f4eee8;
+      --muted: #b9a99a;
+      --border: rgba(242, 211, 161, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      color: var(--accent2);
+      letter-spacing: 0.2px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.42);
+    }
+
+    .card-inner { padding: 16px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: rgba(244, 238, 232, 0.82);
+      margin: 10px 0 6px;
+      font-weight: 650;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(0, 0, 0, 0.14);
+      color: var(--text);
+      outline: none;
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 260px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      line-height: 1.35;
+      resize: vertical;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease, opacity 0.12s ease;
+      user-select: none;
+    }
+
+    button:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    button:active { transform: translateY(0); filter: brightness(0.98); }
+
+    .primary { background: var(--accent); color: #2b1f15; }
+    .secondary { background: #3a322d; color: var(--text); }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Nut Utils</h1>
+    <div class="sub">Small helpers for packaging and hosting Nut games. Currently: HTML launcher generator.</div>
+
+    <div class="card">
+      <div class="card-inner">
+        <div class="grid">
+          <div>
+            <label for="gamePath">Game file path (.ngf)</label>
+            <input id="gamePath" value="/games/testgame.ngf" />
+
+            <label for="runtimePath">Runtime JS path</label>
+            <input id="runtimePath" value="/runtime/runtime.js" />
+
+            <label for="name">Game name</label>
+            <input id="name" value="My Nut Game" />
+
+            <label for="shortName">Short name</label>
+            <input id="shortName" value="NutGame" />
+
+            <label for="iconPath">Icon path</label>
+            <input id="iconPath" value="/testgame/Assets/icon.png" />
+
+            <label for="orientation">Orientation</label>
+            <select id="orientation">
+              <option value="any" selected>Any</option>
+              <option value="landscape">Landscape</option>
+              <option value="portrait">Portrait</option>
+            </select>
+
+            <div class="row">
+              <button id="genBtn" class="primary">Generate</button>
+              <button id="dlBtn" class="secondary">Download .html</button>
+              <button id="copyBtn" class="secondary">Copy</button>
+            </div>
+
+            <div class="hint">
+              Notes: `gamePath` should be reachable by your server (for example via `node server.mjs ./games` then `/games/...`).
+            </div>
+          </div>
+
+          <div>
+            <label for="out">Generated HTML</label>
+            <textarea id="out" spellcheck="false"></textarea>
+            <div class="hint">This file bootstraps the runtime and loads the `.ngf` from `gamePath`.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./util.js"></script>
+</body>
+</html>
+

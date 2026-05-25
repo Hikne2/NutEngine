@@ -1,0 +1,5 @@
+# Bullet Hell by me :)
+id = "bullethell-demo"
+name = "Bullet hell"
+icon = "icon.png"
+entry = "Game"

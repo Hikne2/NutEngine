@@ -1,0 +1,44 @@
+<script type="module">
+  import run from "./runtime.js";
+
+  const params = new URLSearchParams(window.location.search);
+
+  const game = params.get("game");
+  let blob = params.get("blob");
+  if (blob) blob = atob(blob);
+
+  let buffer = null;
+
+  if (blob) {
+    const response = await fetch(blob);
+
+    if (!response.ok) {
+      alert(`Failed to load blob: ${response.status}`);
+      throw new Error(`Failed to load blob: ${response.status}`);
+    }
+
+    buffer = new Uint8Array(
+      await response.arrayBuffer()
+    );
+  }
+
+  else if (game) {
+    const response = await fetch(`/games/${game}.ngf`);
+
+    if (!response.ok) {
+      alert(`Failed to load game: ${response.status}`);
+      throw new Error(`Failed to load game: ${response.status}`);
+    }
+
+    buffer = new Uint8Array(
+      await response.arrayBuffer()
+    );
+  }
+
+  else {
+    alert("Missing game or blob parameter");
+    throw new Error("Missing game or blob parameter");
+  }
+
+  await run(buffer);
+</script>
