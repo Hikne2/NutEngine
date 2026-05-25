@@ -1,0 +1,2 @@
+compiler: https://hikne2.github.io/NutEngine/compiler/
+look in testgame/ for example usage, inside copiler site select the testgame/ folder, hit compile and run, check "dev" checkbox to enable sourcemaps for best debugging. in code add "dev:" labels, they are removed in production. like: "dev: console.log(...);" will only be called in dev mode. the game can be exported as .ngf file, and that file can be passes as uint8array to runtime/runtime.js, example in runtime/index.html.
